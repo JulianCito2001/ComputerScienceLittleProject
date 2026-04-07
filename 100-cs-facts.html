@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Things Every CS Student Must Know</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #FAFAF8;
+    --text: #1a1a1a;
+    --card-bg: #ffffff;
+    --border: #E8ECF0;
+    --muted: #94A3B8;
+    --heading: #0F172A;
+    --subtext: #334155;
+    --pill-bg: #F1F5F9;
+    --pill-text: #64748B;
+    --red: #E8483F;
+    --blue: #3B82F6;
+    --green: #10B981;
+    --purple: #8B5CF6;
+    --amber: #F59E0B;
+  }
+
+  body {
+    font-family: 'Newsreader', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sans { font-family: 'Inter', system-ui, sans-serif; }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(59,130,246,0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(139,92,246,0.1) 0%, transparent 50%);
+  }
+  .header-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .header-kicker {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #94A3B8;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 700;
+    color: #F8FAFC;
+    margin-bottom: 12px;
+    line-height: 1.15;
+  }
+  .header p {
+    font-size: 17px;
+    color: #94A3B8;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* ── CONTAINER ── */
+  .container { max-width: 800px; margin: 0 auto; padding: 0 16px; }
+
+  /* ── THEME TABS ── */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 20px 0 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background: #F1F5F9;
+    color: #64748B;
+    font-weight: 500;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: #E2E8F0; }
+  .tab-btn.active { font-weight: 700; }
+
+  /* ── FILTER PILLS ── */
+  .filters { display: flex; gap: 8px; padding: 12px 0 16px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid #E2E8F0;
+    background: white;
+    color: #64748B;
+    font-weight: 400;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  /* ── FACT CARDS ── */
+  .facts-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 16px; }
+  .fact-card {
+    display: flex;
+    gap: 14px;
+    padding: 16px 18px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    align-items: flex-start;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .fact-num {
+    min-width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .fact-text { margin: 0 0 8px; font-size: 15px; line-height: 1.55; color: #1E293B; }
+  .fact-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .tag-must-know { background: #DBEAFE; color: #1E40AF; }
+  .tag-fun       { background: #FED7AA; color: #9A3412; }
+  .tag-interesting { background: #E9D5FF; color: #6B21A8; }
+
+  /* ── NICHE STATS ── */
+  .niche-section { padding: 32px 0 48px; }
+  .niche-header { text-align: center; margin-bottom: 28px; }
+  .niche-kicker {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .niche-header h2 {
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .niche-header h2 span { color: #64748B; font-weight: 400; }
+  .niche-list { display: flex; flex-direction: column; gap: 12px; }
+  .niche-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    padding: 18px 20px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: all 0.25s ease;
+  }
+  .niche-card.open { border-width: 2px; }
+  .niche-top { display: flex; align-items: center; gap: 16px; }
+  .niche-stat {
+    font-size: clamp(26px, 5vw, 34px);
+    font-weight: 800;
+    min-width: 80px;
+    line-height: 1;
+  }
+  .niche-title { font-size: 16px; font-weight: 600; color: #1E293B; line-height: 1.3; }
+  .niche-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .niche-detail {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #F1F5F9;
+    display: none;
+  }
+  .niche-card.open .niche-detail { display: block; }
+  .niche-card.open .niche-hint { display: none; }
+  .niche-detail p { font-size: 15px; line-height: 1.6; color: var(--subtext); margin-bottom: 10px; }
+  .niche-detail .source { font-size: 11px; color: var(--muted); font-style: italic; }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 24px 0 40px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* ── EDIT INSTRUCTIONS (hidden on page, visible in source) ── */
+  /* 
+    ╔══════════════════════════════════════════════════════════╗
+    ║  HOW TO EDIT THIS PAGE                                  ║
+    ║                                                         ║
+    ║  1. Open this file in any text editor (VS Code, etc.)   ║
+    ║  2. Scroll down to the <script> section                 ║
+    ║  3. Find the "themes" array — each theme has an         ║
+    ║     "items" array with {text, type} objects.            ║
+    ║     • Change "text" to edit a fact                      ║
+    ║     • Change "type" to: "must-know", "fun",             ║
+    ║       or "interesting"                                  ║
+    ║  4. Find the "nicheStats" array for the 5 stat cards    ║
+    ║  5. Save the file and refresh your browser              ║
+    ╚══════════════════════════════════════════════════════════╝
+  */
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HEADER ═══════════════════ -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-kicker sans">The Definitive Guide</div>
+    <h1>100 Things Every CS Student Must Know</h1>
+    <p>Organized in 5 themes — featuring must-knows, fun facts, and fascinating insights</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ═══════════════ THEME TABS ═══════════════ -->
+  <div class="tabs sans" id="tabs"></div>
+
+  <!-- ═══════════════ FILTER PILLS ═══════════════ -->
+  <div class="filters sans" id="filters"></div>
+
+  <!-- ═══════════════ FACT CARDS ═══════════════ -->
+  <div class="facts-list" id="facts-list"></div>
+
+  <!-- ═══════════════ NICHE STATS ═══════════════ -->
+  <div class="niche-section">
+    <div class="niche-header">
+      <div class="niche-kicker sans">Bonus Section</div>
+      <h2>5 Niche CS Facts <span>(Backed by Data)</span></h2>
+    </div>
+    <div class="niche-list" id="niche-list"></div>
+  </div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div class="footer sans">100 facts · 5 themes · 5 niche stats</div>
+
+</div>
+
+<script>
+// ╔══════════════════════════════════════════════════════════════════════╗
+// ║  EDIT YOUR CONTENT HERE                                            ║
+// ║  Each theme has 20 items. Each item has:                           ║
+// ║    text: "The fact text"                                           ║
+// ║    type: "must-know" | "fun" | "interesting"                       ║
+// ╚══════════════════════════════════════════════════════════════════════╝
+
+const themes = [
+  {
+    id: "foundations",
+    title: "Foundations & Theory",
+    icon: "⚙️",
+    color: "#E8483F",
+    items: [
+      { text: "Big-O notation measures how algorithm performance scales with input size", type: "must-know" },
+      { text: "A Turing machine is a theoretical model that can simulate any algorithm — it's the foundation of computability", type: "fun" },
+      { text: "P vs NP is one of the seven Millennium Prize Problems — solve it and win $1,000,000", type: "fun" },
+      { text: "Binary (base-2) is the language all computers ultimately speak: just 0s and 1s", type: "must-know" },
+      { text: "Boolean algebra (AND, OR, NOT) underpins every digital circuit ever built", type: "must-know" },
+      { text: "The Halting Problem proves that no general algorithm can determine if an arbitrary program will finish or run forever", type: "interesting" },
+      { text: "Recursion is a function calling itself — and understanding it is essential to CS", type: "must-know" },
+      { text: "Graph theory was born in 1736 when Euler solved the Königsberg bridge problem", type: "fun" },
+      { text: "Finite automata, context-free grammars, and Turing machines form the Chomsky hierarchy of computation", type: "interesting" },
+      { text: "NP-complete problems are the 'hardest' problems in NP — if you solve one efficiently, you solve them all", type: "must-know" },
+      { text: "Lambda calculus (1930s) is the mathematical backbone of functional programming", type: "interesting" },
+      { text: "Church–Turing thesis: anything 'computable' can be computed by a Turing machine", type: "must-know" },
+      { text: "Information theory, invented by Claude Shannon in 1948, measures data in bits", type: "fun" },
+      { text: "A bit is the smallest unit of data; 8 bits = 1 byte", type: "must-know" },
+      { text: "Gödel's incompleteness theorems (1931) showed that no consistent formal system can prove all truths about arithmetic", type: "interesting" },
+      { text: "Amortized analysis shows that expensive operations can be 'cheap on average' over many calls", type: "must-know" },
+      { text: "The pigeonhole principle is surprisingly powerful in proving CS impossibility results", type: "interesting" },
+      { text: "Formal verification uses math to prove programs are correct — not just test them", type: "interesting" },
+      { text: "Discrete math (sets, logic, combinatorics) is more important to CS than calculus in most subfields", type: "must-know" },
+      { text: "The word 'algorithm' comes from the 9th-century Persian mathematician al-Khwarizmi", type: "fun" },
+    ],
+  },
+  {
+    id: "datastructures",
+    title: "Data Structures & Algorithms",
+    icon: "🧱",
+    color: "#3B82F6",
+    items: [
+      { text: "Arrays give O(1) access by index but O(n) insertion — know the tradeoffs", type: "must-know" },
+      { text: "Hash tables average O(1) lookup, but worst case is O(n) due to collisions", type: "must-know" },
+      { text: "Binary search halves the search space each step: O(log n) on sorted data", type: "must-know" },
+      { text: "Linked lists shine at insertion/deletion but suffer at random access", type: "must-know" },
+      { text: "Stacks (LIFO) and queues (FIFO) are everywhere: undo buttons, print queues, BFS, DFS", type: "must-know" },
+      { text: "Trees are hierarchical: binary trees, BSTs, AVL trees, red-black trees, B-trees", type: "must-know" },
+      { text: "Dijkstra's algorithm finds the shortest path in weighted graphs — used by every GPS", type: "fun" },
+      { text: "Dynamic programming breaks problems into overlapping subproblems (e.g., Fibonacci, knapsack)", type: "must-know" },
+      { text: "Merge sort is O(n log n) and stable; quicksort is O(n log n) average but O(n²) worst case", type: "must-know" },
+      { text: "Heaps power priority queues and are the backbone of heap sort", type: "must-know" },
+      { text: "Tries are prefix trees — perfect for autocomplete and spell-checkers", type: "interesting" },
+      { text: "Graphs model everything from social networks to dependency resolution", type: "must-know" },
+      { text: "BFS explores level by level; DFS dives deep first — both are O(V+E)", type: "must-know" },
+      { text: "The traveling salesman problem has no known efficient solution — it's NP-hard", type: "fun" },
+      { text: "Bloom filters are probabilistic: they can say 'maybe yes' or 'definitely no'", type: "interesting" },
+      { text: "Red-black trees keep themselves balanced, guaranteeing O(log n) operations", type: "interesting" },
+      { text: "Topological sort orders tasks by dependencies — essential for build systems", type: "must-know" },
+      { text: "Greedy algorithms make locally optimal choices — sometimes that's globally optimal too", type: "must-know" },
+      { text: "The Master Theorem gives you Big-O for divide-and-conquer recurrences", type: "must-know" },
+      { text: "Counting sort, radix sort, and bucket sort can beat O(n log n) under certain conditions", type: "interesting" },
+    ],
+  },
+  {
+    id: "systems",
+    title: "Systems & Architecture",
+    icon: "🖥️",
+    color: "#10B981",
+    items: [
+      { text: "The CPU fetch-decode-execute cycle is how every instruction gets processed", type: "must-know" },
+      { text: "Cache memory (L1, L2, L3) bridges the speed gap between CPU and RAM", type: "must-know" },
+      { text: "Virtual memory lets programs use more memory than physically available via paging", type: "must-know" },
+      { text: "The first hard drive (1956, IBM 305 RAMAC) weighed over a ton and held just 5 MB", type: "fun" },
+      { text: "Moore's Law predicted transistor counts doubling every ~2 years — it held for decades", type: "fun" },
+      { text: "An operating system manages hardware, memory, processes, and file systems", type: "must-know" },
+      { text: "Processes have separate memory spaces; threads share memory within a process", type: "must-know" },
+      { text: "Deadlocks happen when processes hold resources and wait for each other in a cycle", type: "must-know" },
+      { text: "RISC vs CISC: ARM (phones) uses reduced instruction sets; x86 (PCs) uses complex ones", type: "interesting" },
+      { text: "The Von Neumann bottleneck: CPU speed outpaces memory bandwidth", type: "interesting" },
+      { text: "Interrupts let hardware signal the CPU without polling — critical for responsiveness", type: "must-know" },
+      { text: "Pipelining lets a CPU work on multiple instructions simultaneously at different stages", type: "interesting" },
+      { text: "Compilers translate high-level code to machine code; interpreters execute line-by-line", type: "must-know" },
+      { text: "Garbage collection automatically frees unused memory (Java, Python, Go)", type: "must-know" },
+      { text: "The Linux kernel has over 30 million lines of code contributed by thousands of developers", type: "fun" },
+      { text: "Context switching between processes has real overhead — it's not free", type: "interesting" },
+      { text: "Endianness (big-endian vs little-endian) affects how bytes are ordered in memory", type: "interesting" },
+      { text: "SSDs have no moving parts and are ~100× faster than HDDs for random reads", type: "fun" },
+      { text: "System calls are how user programs request services from the OS kernel", type: "must-know" },
+      { text: "Containerization (Docker) packages apps with dependencies for consistent deployment", type: "must-know" },
+    ],
+  },
+  {
+    id: "networking",
+    title: "Networking & Security",
+    icon: "🌐",
+    color: "#8B5CF6",
+    items: [
+      { text: "The OSI model has 7 layers; TCP/IP has 4 — know at least the TCP/IP stack", type: "must-know" },
+      { text: "HTTP is stateless; cookies and sessions add state on top", type: "must-know" },
+      { text: "TCP guarantees delivery and order; UDP is faster but unreliable — used in gaming & video", type: "must-know" },
+      { text: "DNS translates domain names to IP addresses — it's the internet's phone book", type: "must-know" },
+      { text: "HTTPS uses TLS encryption — the padlock icon means your connection is encrypted", type: "must-know" },
+      { text: "Public-key cryptography (RSA, ECC) lets strangers communicate securely", type: "must-know" },
+      { text: "The first computer virus ('Creeper', 1971) displayed 'I'm the creeper, catch me if you can!'", type: "fun" },
+      { text: "SQL injection is still one of the most common and dangerous web vulnerabilities", type: "must-know" },
+      { text: "Firewalls filter traffic based on rules; they're the first line of network defense", type: "must-know" },
+      { text: "IP addresses (IPv4: 32-bit, IPv6: 128-bit) uniquely identify devices on a network", type: "must-know" },
+      { text: "ARP maps IP addresses to MAC addresses on local networks", type: "interesting" },
+      { text: "Load balancers distribute traffic across servers to prevent overload", type: "must-know" },
+      { text: "Hashing (SHA-256) produces fixed-length digests — used in passwords, blockchain, git", type: "must-know" },
+      { text: "A VPN creates an encrypted tunnel between your device and a remote server", type: "must-know" },
+      { text: "Over 5,000 new computer viruses are released every month worldwide", type: "fun" },
+      { text: "Two-factor authentication (2FA) dramatically reduces account compromises", type: "must-know" },
+      { text: "The CAP theorem: a distributed system can guarantee at most 2 of 3 — Consistency, Availability, Partition tolerance", type: "interesting" },
+      { text: "Buffer overflow attacks exploit memory mismanagement to execute arbitrary code", type: "interesting" },
+      { text: "REST APIs use HTTP methods (GET, POST, PUT, DELETE) for resource operations", type: "must-know" },
+      { text: "WebSockets enable full-duplex communication — essential for real-time apps", type: "interesting" },
+    ],
+  },
+  {
+    id: "software",
+    title: "Software Engineering & Industry",
+    icon: "💡",
+    color: "#F59E0B",
+    items: [
+      { text: "Version control (Git) tracks every change — it's non-negotiable in modern development", type: "must-know" },
+      { text: "Agile/Scrum breaks work into sprints; Waterfall follows a linear sequence", type: "must-know" },
+      { text: "Testing (unit, integration, E2E) catches bugs before users do", type: "must-know" },
+      { text: "Design patterns (Singleton, Observer, Factory) are reusable solutions to common problems", type: "must-know" },
+      { text: "SOLID principles guide object-oriented design toward maintainable code", type: "must-know" },
+      { text: "CI/CD automates building, testing, and deploying code on every commit", type: "must-know" },
+      { text: "Technical debt is the cost of choosing quick-and-dirty solutions over proper ones", type: "must-know" },
+      { text: "HP, Microsoft, and Apple were all founded in garages", type: "fun" },
+      { text: "Code reviews improve quality, share knowledge, and catch bugs humans miss", type: "must-know" },
+      { text: "Microservices split applications into small, independently deployable services", type: "must-know" },
+      { text: "The term 'bug' was popularized when Grace Hopper found an actual moth in a relay", type: "fun" },
+      { text: "Databases: SQL (relational, structured) vs NoSQL (flexible, scalable) — pick the right tool", type: "must-know" },
+      { text: "APIs define how software components communicate — they're the 'contracts' of code", type: "must-know" },
+      { text: "Open source powers the internet: Linux, Git, Python, PostgreSQL, Kubernetes", type: "must-know" },
+      { text: "The first website went live on August 6, 1991, created by Tim Berners-Lee at CERN", type: "fun" },
+      { text: "Refactoring improves code structure without changing behavior", type: "must-know" },
+      { text: "DRY (Don't Repeat Yourself) and KISS (Keep It Simple, Stupid) are timeless principles", type: "must-know" },
+      { text: "Machine learning is a subset of AI where systems learn from data instead of explicit rules", type: "must-know" },
+      { text: "Roughly 90% of the world's data was created in just the last two years", type: "fun" },
+      { text: "About 10% of the world's currency exists as physical cash — the rest is digital", type: "fun" },
+    ],
+  },
+];
+
+// ╔══════════════════════════════════════════════════════════════════════╗
+// ║  EDIT YOUR NICHE STATS HERE                                        ║
+// ╚══════════════════════════════════════════════════════════════════════╝
+
+const nicheStats = [
+  {
+    stat: "414%",
+    title: "Projected Growth for Data Scientists",
+    detail: "CompTIA's 2025 report projects data scientist and data analyst roles will grow by 414% from 2025 to 2035 — far outpacing almost every other profession in the economy.",
+    source: "CompTIA State of the Tech Workforce 2025",
+  },
+  {
+    stat: "6.1%",
+    title: "CS Grad Unemployment Rivals Fine Arts",
+    detail: "Despite high long-term earning potential, recent CS graduates face a 6.1% unemployment rate — nearly double the national average of 3.6% — comparable to fine arts graduates at 7.5%.",
+    source: "Encoura / BLS 2025–2026",
+  },
+  {
+    stat: "$5.5T",
+    title: "IT Skills Gap Losses by 2026",
+    detail: "IDC projects the global IT skills shortage will cost organizations $5.5 trillion in losses by 2026, as demand for specialized skills like AI, cybersecurity, and cloud outstrips supply.",
+    source: "IDC Survey of IT Leaders",
+  },
+  {
+    stat: "110K",
+    title: "CS Degrees Nearly Doubled in a Decade",
+    detail: "U.S. universities awarded roughly 110,000 CS bachelor's degrees in 2022–2023, up from about 60,000 a decade earlier — the talent pipeline nearly doubled while entry-level roles contracted.",
+    source: "National Center for Education Statistics (NCES)",
+  },
+  {
+    stat: "127%",
+    title: "Tech Wages Above National Median",
+    detail: "The median wage for tech workers in the U.S. is 127% higher than the national median wage. Software developer median salaries sit around $130,000 — roughly double the average bachelor's degree median.",
+    source: "CompTIA / BLS 2024–2025",
+  },
+];
+
+// ══════════════════════════════════════════════════════════════
+//  APP LOGIC — you probably don't need to edit below this line
+// ══════════════════════════════════════════════════════════════
+
+const themeColors = ["#E8483F", "#3B82F6", "#10B981", "#8B5CF6", "#F59E0B"];
+
+const tagConfig = {
+  "must-know":   { label: "Must Know",    bg: "#DBEAFE", color: "#1E40AF" },
+  "fun":         { label: "Fun Fact",     bg: "#FED7AA", color: "#9A3412" },
+  "interesting": { label: "Interesting",  bg: "#E9D5FF", color: "#6B21A8" },
+};
+
+let activeTheme = "foundations";
+let activeFilter = "all";
+let expandedStat = null;
+
+function getGlobalIndex(themeId, localIndex) {
+  let offset = 0;
+  for (const t of themes) {
+    if (t.id === themeId) return offset + localIndex + 1;
+    offset += t.items.length;
+  }
+  return localIndex + 1;
+}
+
+function renderTabs() {
+  const container = document.getElementById("tabs");
+  container.innerHTML = "";
+  themes.forEach(t => {
+    const btn = document.createElement("button");
+    btn.className = "tab-btn sans" + (activeTheme === t.id ? " active" : "");
+    btn.textContent = t.icon + " " + t.title;
+    if (activeTheme === t.id) {
+      btn.style.borderColor = t.color;
+      btn.style.background = t.color + "11";
+      btn.style.color = t.color;
+    }
+    btn.addEventListener("click", () => {
+      activeTheme = t.id;
+      activeFilter = "all";
+      renderTabs();
+      renderFilters();
+      renderFacts();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function renderFilters() {
+  const container = document.getElementById("filters");
+  const theme = themes.find(t => t.id === activeTheme);
+  container.innerHTML = "";
+  const filters = [
+    { key: "all", label: "All (20)" },
+    { key: "must-know", label: "Must Know" },
+    { key: "fun", label: "Fun Facts" },
+    { key: "interesting", label: "Interesting" },
+  ];
+  filters.forEach(f => {
+    const btn = document.createElement("button");
+    btn.className = "filter-btn sans";
+    btn.textContent = f.label;
+    if (activeFilter === f.key) {
+      btn.style.borderColor = theme.color;
+      btn.style.background = theme.color + "15";
+      btn.style.color = theme.color;
+      btn.style.fontWeight = "600";
+    }
+    btn.addEventListener("click", () => {
+      activeFilter = f.key;
+      renderFilters();
+      renderFacts();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function renderFacts() {
+  const container = document.getElementById("facts-list");
+  const theme = themes.find(t => t.id === activeTheme);
+  const items = activeFilter === "all"
+    ? theme.items
+    : theme.items.filter(i => i.type === activeFilter);
+  
+  container.innerHTML = "";
+  items.forEach((item, i) => {
+    const globalIdx = getGlobalIndex(theme.id, theme.items.indexOf(item));
+    const tag = tagConfig[item.type];
+
+    const card = document.createElement("div");
+    card.className = "fact-card";
+
+    card.innerHTML = `
+      <div class="fact-num sans" style="background:${theme.color}15; color:${theme.color};">${globalIdx}</div>
+      <div style="flex:1;">
+        <p class="fact-text">${item.text}</p>
+        <span class="fact-tag tag-${item.type} sans">${tag.label}</span>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function renderNicheStats() {
+  const container = document.getElementById("niche-list");
+  container.innerHTML = "";
+  nicheStats.forEach((s, i) => {
+    const color = themeColors[i];
+    const card = document.createElement("div");
+    card.className = "niche-card" + (expandedStat === i ? " open" : "");
+    if (expandedStat === i) {
+      card.style.borderColor = color;
+      card.style.boxShadow = `0 4px 20px ${color}20`;
+    }
+
+    card.innerHTML = `
+      <div class="niche-top">
+        <div class="niche-stat sans" style="color:${color};">${s.stat}</div>
+        <div style="flex:1;">
+          <div class="niche-title">${s.title}</div>
+          <div class="niche-hint sans">Tap to learn more →</div>
+        </div>
+      </div>
+      <div class="niche-detail">
+        <p>${s.detail}</p>
+        <div class="source sans">Source: ${s.source}</div>
+      </div>
+    `;
+
+    card.addEventListener("click", () => {
+      expandedStat = expandedStat === i ? null : i;
+      renderNicheStats();
+    });
+
+    container.appendChild(card);
+  });
+}
+
+// Initial render
+renderTabs();
+renderFilters();
+renderFacts();
+renderNicheStats();
+</script>
+
+</body>
+</html>
